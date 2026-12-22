@@ -1,0 +1,7 @@
+bin/
+obj/
+staging/
+dist/
+screenshots/
+*.zip
+.DS_Store
