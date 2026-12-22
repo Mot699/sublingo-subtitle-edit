@@ -76,7 +76,9 @@ jobs:
           path: dist
       - name: Run the packaged plugin
         run: |
-          cd dist && unzip -q SubLingo-${{ matrix.rid }}.zip && cd ..
+          # Like Subtitle Edit: unpack without file modes, then make the program executable.
+          python -m zipfile -e dist/SubLingo-${{ matrix.rid }}.zip dist
+          chmod +x dist/SubLingo/${{ matrix.exe }}
           python tests/e2e.py dist/SubLingo/${{ matrix.exe }}
       # Uses the live service, so not on every push.
       - name: Translate three lines with sublingo.cc
@@ -127,7 +129,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download --repo SubtitleEdit/subtitleedit --pattern SubtitleEdit-Windows-x64.zip
-          mkdir se && unzip -q SubtitleEdit-Windows-x64.zip -d se && ls se | head -20
+          python -m zipfile -e SubtitleEdit-Windows-x64.zip se
+          ls se | head -20
           pip install -q pywinauto pillow
       - run: python tests/host_windows.py se dist/SubLingo-win-x64.zip screenshots
       - uses: actions/upload-artifact@v6
