@@ -127,7 +127,8 @@ public class WindowTests
         Click(window, "Translate");
         await Until(() => service.Calls.Count == 1 && Visible(window, "Translate") && Button(window, "Translate")!.IsEnabled);
         Assert.Contains("free lines are used up", Status(window));
-        Assert.All(window.GetVisualDescendants().OfType<ComboBox>(), c => Assert.True(c.IsEffectivelyEnabled));
+        // Without a selection there is only one choice of lines, so that box stays disabled.
+        Assert.All(window.GetVisualDescendants().OfType<ComboBox>(), c => Assert.Equal(c.ItemCount > 1, c.IsEffectivelyEnabled));
         Assert.Empty(results);
     });
 
