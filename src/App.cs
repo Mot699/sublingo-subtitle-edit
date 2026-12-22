@@ -13,7 +13,11 @@ internal sealed class App : Application
     /// <summary>Set by the window when it closes with a result.</summary>
     public static PluginResponse Response { get; set; } = PluginResponse.Cancelled();
 
-    public override void Initialize() => Styles.Add(new FluentTheme());
+    public override void Initialize()
+    {
+        Name = "SubLingo"; // Shown in the macOS menu bar.
+        Styles.Add(new FluentTheme());
+    }
 
     public override void OnFrameworkInitializationCompleted()
     {
