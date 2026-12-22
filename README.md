@@ -9,6 +9,8 @@ A plugin for [Subtitle Edit 5](https://github.com/SubtitleEdit/subtitleedit) tha
 - **One language or both.** Replace the text, or keep the original above or below the translation.
 - **Batch convert.** Translate a whole season from **Tools → Batch convert → Run plugin**.
 
+![The plugin window: language, lines, result, names and terms, credit key](docs/window.png)
+
 Subtitle Edit already has many built-in translation engines. This plugin is for people who don't want to set up an API key and do want a glossary.
 
 ## Install
