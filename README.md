@@ -53,7 +53,7 @@ Subtitle Edit saves your choices, including the credit key, in its own settings 
 
 ## Build
 
-Needs the .NET 8 SDK (8.0.400 or newer).
+Needs the .NET 10 SDK.
 
 ```
 dotnet test tests/SubLingo.Tests.csproj
