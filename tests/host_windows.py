@@ -32,8 +32,14 @@ def main():
     plugin = json.loads(manifest.read_text(encoding="utf-8"))
     plugin["shortcut"] = "Control+Shift+F9"
     manifest.write_text(json.dumps(plugin), encoding="utf-8")
-    (data / "Settings.json").write_text(
-        json.dumps({"Appearance": {"ShowPluginsMenu": True}, "Plugins": {"ApplyToLines": "All"}}), encoding="utf-8")
+    # On the first start Subtitle Edit looks for its video player and then asks to download FFmpeg.
+    # Naming the player that came with it skips that.
+    player = next(data.rglob("libmpv*.dll"), program)
+    (data / "Settings.json").write_text(json.dumps({
+        "Appearance": {"ShowPluginsMenu": True},
+        "General": {"LibMpvPath": str(player)},
+        "Plugins": {"ApplyToLines": "All"},
+    }), encoding="utf-8")
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Service)
     threading.Thread(target=server.serve_forever, daemon=True).start()
